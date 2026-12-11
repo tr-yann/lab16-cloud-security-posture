@@ -1,0 +1,46 @@
+# Lab 16: Cloud Security Posture Management (CSPM)
+
+🇬🇧 English Version (Scroll down for 🇫🇷 French Version)
+
+## Business Problem
+A company deployed a secure AWS Landing Zone (see Lab 2). Six months later, developers manually clicked in the AWS console and opened an S3 bucket to the public. The CISO needs a continuous monitoring system to detect "configuration drift" and automatically remediate it before an attacker finds it.
+
+## Key Features
+- **Configuration Drift Simulation:** A Terraform state file that intentionally deviates from the security baseline.
+- **Automated Remediation:** A Python script (or AWS Lambda function) that detects the drift via the AWS API and fixes it automatically.
+- **Security Hub Integration:** How to aggregate findings into a single dashboard.
+- **Governance:** The process for handling exceptions when a developer intentionally deviates from the baseline.
+
+## Repository Structure
+- `01-context/`: The configuration drift scenario.
+- `02-architecture/`: The CSPM architecture (Detect, Alert, Remediate).
+- `03-implementation/`: The drifted Terraform state and the Python remediation bot.
+- `04-operations/`: The runbook for handling drift alerts.
+- `05-governance/`: The Cloud Security Baseline definition.
+
+---
+
+<details>
+<summary><b>🇫🇷 Cliquez ici pour lire la version française</b></summary>
+
+<br>
+
+# Lab 16 : Gestion de la Posture de Sécurité Cloud (CSPM)
+
+## Le Problème Métier
+Une entreprise a déployé une Landing Zone AWS sécurisée (voir Lab 2). Six mois plus tard, des développeurs ont cliqué manuellement dans la console AWS et ont ouvert un bucket S3 au public. Le CISO a besoin d'un système de surveillance continue pour détecter la "dérive de configuration" et la corriger automatiquement avant qu'un attaquant ne la trouve.
+
+## Fonctionnalités Clés
+- **Simulation de Dérive de Configuration :** Un fichier d'état Terraform qui s'écarte intentionnellement de la base de sécurité.
+- **Remédiation Automatisée :** Un script Python (ou une fonction AWS Lambda) qui détecte la dérive via l'API AWS et la corrige automatiquement.
+- **Intégration Security Hub :** Comment agréger les résultats dans un tableau de bord unique.
+- **Gouvernance :** Le processus de gestion des exceptions lorsqu'un développeur s'écarte intentionnellement de la base.
+
+## Structure du Répertoire
+- `01-context/` : Le scénario de dérive de configuration.
+- `02-architecture/` : L'architecture CSPM (Détecter, Alerter, Remédier).
+- `03-implementation/` : L'état Terraform dérivé et le bot de remédiation Python.
+- `04-operations/` : Le runbook pour la gestion des alertes de dérive.
+- `05-governance/` : La définition de la Base de Sécurité Cloud.
+
+</details>
