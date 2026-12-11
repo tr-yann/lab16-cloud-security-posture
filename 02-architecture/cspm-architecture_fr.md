@@ -1,9 +1,9 @@
-[🇬🇧 Read in English](cspm-architecture_en.md) | 🇫🇷 Version Française
+﻿[🇬🇧 Read in English](cspm-architecture_en.md) | 🇫🇷 Version Française
 
 # Architecture de Gestion de la Posture de Sécurité Cloud (CSPM)
 
 ## 1. Les Trois Piliers du CSPM
-Une solution CSPM robuste nécessite trois étapes continues :
+Une solution CSPM solide nécessite trois étapes continues :
 1. **Détecter :** Scanner en permanence l'environnement cloud pour détecter les écarts par rapport à la base de sécurité.
 2. **Alerter :** Notifier l'équipe de sécurité (ex: via Slack ou le SIEM) lorsqu'un écart est trouvé.
 3. **Remédier :** Corriger automatiquement l'écart, ou fournir un correctif en un clic pour l'ingénieur.

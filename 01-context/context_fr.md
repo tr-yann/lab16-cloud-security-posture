@@ -1,4 +1,4 @@
-[🇬🇧 Read in English](context_en.md) | 🇫🇷 Version Française
+﻿[🇬🇧 Read in English](context_en.md) | 🇫🇷 Version Française
 
 # Contexte : Dérive de Configuration dans le Cloud
 

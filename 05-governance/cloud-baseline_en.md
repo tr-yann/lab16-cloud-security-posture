@@ -1,4 +1,4 @@
-[🇫🇷 Lire en Français](cloud-baseline_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](cloud-baseline_fr.md) | 🇬🇧 English Version
 
 # Cloud Security Baseline Policy
 

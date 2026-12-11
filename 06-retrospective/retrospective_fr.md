@@ -1,4 +1,4 @@
-[🇬🇧 Read in English](retrospective_en.md) | 🇫🇷 Version Française
+﻿[🇬🇧 Read in English](retrospective_en.md) | 🇫🇷 Version Française
 
 # Retour d'Expérience : Lab 16
 

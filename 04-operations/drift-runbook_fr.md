@@ -1,4 +1,4 @@
-[🇬🇧 Read in English](drift-runbook_en.md) | 🇫🇷 Version Française
+﻿[🇬🇧 Read in English](drift-runbook_en.md) | 🇫🇷 Version Française
 
 # Runbook : Réponse à la Dérive de Configuration
 

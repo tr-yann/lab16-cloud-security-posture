@@ -1,9 +1,9 @@
-[🇫🇷 Lire en Français](cspm-architecture_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](cspm-architecture_fr.md) | 🇬🇧 English Version
 
 # Cloud Security Posture Management (CSPM) Architecture
 
 ## 1. The Three Pillars of CSPM
-A robust CSPM solution requires three continuous stages:
+A solid CSPM solution requires three continuous stages:
 1. **Detect:** Continuously scan the cloud environment for deviations from the security baseline.
 2. **Alert:** Notify the security team (e.g., via Slack or SIEM) when a deviation is found.
 3. **Remediate:** Automatically fix the deviation, or provide a one-click fix for the engineer.

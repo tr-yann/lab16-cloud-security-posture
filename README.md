@@ -1,4 +1,4 @@
-# Lab 16: Cloud Security Posture Management (CSPM)
+﻿# Lab 16: Cloud Security Posture Management (CSPM)
 
 🇬🇧 English Version (Scroll down for 🇫🇷 French Version)
 
@@ -14,7 +14,7 @@ A company deployed a secure AWS Landing Zone (see Lab 2). Six months later, deve
 ## Repository Structure
 - `01-context/`: The configuration drift scenario.
 - `02-architecture/`: The CSPM architecture (Detect, Alert, Remediate).
-- `03-implementation/`: The drifted Terraform state and the Python remediation bot.
+- `03-put in placeation/`: The drifted Terraform state and the Python remediation bot.
 - `04-operations/`: The runbook for handling drift alerts.
 - `05-governance/`: The Cloud Security Baseline definition.
 
@@ -39,7 +39,7 @@ Une entreprise a déployé une Landing Zone AWS sécurisée (voir Lab 2). Six mo
 ## Structure du Répertoire
 - `01-context/` : Le scénario de dérive de configuration.
 - `02-architecture/` : L'architecture CSPM (Détecter, Alerter, Remédier).
-- `03-implementation/` : L'état Terraform dérivé et le bot de remédiation Python.
+- `03-put in placeation/` : L'état Terraform dérivé et le bot de remédiation Python.
 - `04-operations/` : Le runbook pour la gestion des alertes de dérive.
 - `05-governance/` : La définition de la Base de Sécurité Cloud.
 
