@@ -1,0 +1,15 @@
+[🇫🇷 Lire en Français](retrospective_fr.md) | 🇬🇧 English Version
+
+# Retrospective: Lab 16
+
+## What Worked Well
+- **Native AWS Stack:** Using AWS Config and EventBridge instead of buying a third-party CSPM tool proves you can build cost-effective security solutions. It also shows you understand how AWS services interact.
+- **Automated Remediation:** The Lambda script demonstrates that security can be "self-healing." By automatically fixing the S3 bucket, the security team saves hours of manual work.
+
+## What I Would Do Differently
+- **Terraform Deployment:** Instead of a mock event, I would deploy the Lambda function using Terraform to make the lab fully reproducible. 
+- **Exception Management:** The exception process relies on tags. I would add a script that checks if the exception ticket is still open in Jira and automatically removes the tag if the ticket is closed.
+
+## Residual Risks
+- The Lambda function needs an IAM role with permissions to modify S3 buckets. If an attacker compromises the Lambda function, they could use that role to disrupt the environment.
+- Automated remediation can sometimes break legitimate applications if the baseline is too strict. This is why the exception process is critical.
