@@ -20,5 +20,6 @@
 - **Trigger:** A developer *intentionally* needs a configuration that deviates from the baseline (e.g., a public S3 bucket for static web hosting).
 - **Action:** The developer must submit an Exception Request.
 - **Approval:** The CISO must approve the exception.
-- **put in placeation:** The developer must add a specific tag to the resource: `Exception-Approved: <Ticket-ID>`. The AWS Config rule is programmed to ignore any resource with this tag.
+- **implementation:** The developer must add a specific tag to the resource: `Exception-Approved: <Ticket-ID>`. The AWS Config rule is programmed to ignore any resource with this tag.
 - **Review:** All exceptions are reviewed quarterly. If the business justification is no longer valid, the exception is revoked.
+
