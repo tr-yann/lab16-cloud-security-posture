@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](retrospective_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](retrospective_fr.md) | English Version
 
 # Retrospective: Lab 16
 
@@ -13,3 +13,4 @@
 ## Residual Risks
 - The Lambda function needs an IAM role with permissions to modify S3 buckets. If an attacker compromises the Lambda function, they could use that role to disrupt the environment.
 - Automated remediation can sometimes break legitimate applications if the baseline is too strict. This is why the exception process is critical.
+

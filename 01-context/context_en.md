@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](context_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](context_fr.md) | English Version
 
 # Context: Configuration Drift in the Cloud
 
@@ -17,3 +17,4 @@ The marketing site contained a script that accidentally exposed a database backu
 1. **Drift Detection:** The system must detect within 5 minutes that an S3 bucket has been made public.
 2. **Automated Remediation:** The system must automatically revert the bucket ACL to "private" without human intervention.
 3. **Exception Management:** If a team *legitimately* needs a public bucket (e.g., for static web hosting), they must be able to file an exception that the automated system will respect.
+

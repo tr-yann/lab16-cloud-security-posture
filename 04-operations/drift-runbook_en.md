@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](drift-runbook_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](drift-runbook_fr.md) | English Version
 
 # Runbook: Configuration Drift Response
 
@@ -22,4 +22,5 @@
 - **Approval:** The CISO must approve the exception.
 - **implementation:** The developer must add a specific tag to the resource: `Exception-Approved: <Ticket-ID>`. The AWS Config rule is programmed to ignore any resource with this tag.
 - **Review:** All exceptions are reviewed quarterly. If the business justification is no longer valid, the exception is revoked.
+
 

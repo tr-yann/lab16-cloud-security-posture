@@ -1,6 +1,6 @@
 ﻿# Lab 16: Cloud Security Posture Management (CSPM)
 
-🇬🇧 English Version (Scroll down for 🇫🇷 French Version)
+English Version (Scroll down for French Version)
 
 ## Business Problem
 A company deployed a secure AWS Landing Zone (see Lab 2). Six months later, developers manually clicked in the AWS console and opened an S3 bucket to the public. The CISO needs a continuous monitoring system to detect "configuration drift" and automatically remediate it before an attacker finds it.
@@ -21,7 +21,7 @@ A company deployed a secure AWS Landing Zone (see Lab 2). Six months later, deve
 ---
 
 <details>
-<summary><b>🇫🇷 Cliquez ici pour lire la version française</b></summary>
+<summary><b>Cliquez ici pour lire la version française</b></summary>
 
 <br>
 
@@ -44,6 +44,7 @@ Une entreprise a déployé une Landing Zone AWS sécurisée (voir Lab 2). Six mo
 - `05-governance/` : La définition de la Base de Sécurité Cloud.
 
 </details>
+
 
 
 

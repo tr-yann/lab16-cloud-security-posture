@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](cspm-architecture_en.md) | 🇫🇷 Version Française
+﻿[Read in English](cspm-architecture_en.md) | Version Française
 
 # Architecture de Gestion de la Posture de Sécurité Cloud (CSPM)
 
@@ -22,3 +22,4 @@ Au lieu d'acheter un outil tiers, nous allons construire un CSPM en utilisant le
 4. **EventBridge** capture le résultat de Security Hub et le route.
 5. **Lambda** est déclenché. Il lit le nom du bucket à partir de l'événement EventBridge, appelle le SDK AWS (Boto3) et supprime l'ACL publique.
 6. **Lambda** envoie un message sur le canal Slack de l'ingénieur : *"Votre bucket a été rendu public. Je l'ai corrigé automatiquement. Veuillez utiliser le modèle CloudFront approuvé pour les sites web publics."*
+

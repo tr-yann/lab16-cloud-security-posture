@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](retrospective_en.md) | 🇫🇷 Version Française
+﻿[Read in English](retrospective_en.md) | Version Française
 
 # Retour d'Expérience : Lab 16
 
@@ -13,3 +13,4 @@
 ## Risques Résiduels
 - La fonction Lambda a besoin d'un rôle IAM avec les permissions de modifier les buckets S3. Si un attaquant compromet la fonction Lambda, il pourrait utiliser ce rôle pour perturber l'environnement.
 - La remédiation automatisée peut parfois casser des applications légitimes si la base de référence est trop stricte. C'est pourquoi le processus d'exception est critique.
+

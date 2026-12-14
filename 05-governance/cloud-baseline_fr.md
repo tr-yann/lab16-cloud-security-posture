@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](cloud-baseline_en.md) | 🇫🇷 Version Française
+﻿[Read in English](cloud-baseline_en.md) | Version Française
 
 # Politique de Base de Sécurité Cloud
 
@@ -27,3 +27,4 @@ Ce document définit les configurations de sécurité obligatoires pour toutes l
 
 ## 3. Application
 Les violations de cette base seront automatiquement corrigées par le bot Lambda CSPM. Les violations répétées seront escaladées au CISO et pourraient entraîner la suspension temporaire de l'accès à la console AWS de l'ingénieur.
+

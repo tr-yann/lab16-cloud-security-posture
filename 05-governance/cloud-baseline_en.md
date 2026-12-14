@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](cloud-baseline_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](cloud-baseline_fr.md) | English Version
 
 # Cloud Security Baseline Policy
 
@@ -27,3 +27,4 @@ This document defines the mandatory security configurations for all AWS resource
 
 ## 3. Enforcement
 Violations of this baseline will be automatically remediated by the CSPM Lambda bot. Repeated violations will be escalated to the CISO and may result in the temporary suspension of the engineer's AWS console access.
+

@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](drift-runbook_en.md) | 🇫🇷 Version Française
+﻿[Read in English](drift-runbook_en.md) | Version Française
 
 # Runbook : Réponse à la Dérive de Configuration
 
@@ -22,3 +22,4 @@
 - **Approbation :** Le CISO doit approuver l'exception.
 - **Implémentation :** Le développeur doit ajouter un tag spécifique à la ressource : `Exception-Approved: <Ticket-ID>`. La règle AWS Config est programmée pour ignorer toute ressource portant ce tag.
 - **Revue :** Toutes les exceptions sont examinées chaque trimestre. Si la justification métier n'est plus valable, l'exception est révoquée.
+

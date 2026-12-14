@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](context_en.md) | 🇫🇷 Version Française
+﻿[Read in English](context_en.md) | Version Française
 
 # Contexte : Dérive de Configuration dans le Cloud
 
@@ -17,3 +17,4 @@ Le site marketing contenait un script qui exposait accidentellement un fichier d
 1. **Détection de Dérive :** Le système doit détecter en moins de 5 minutes qu'un bucket S3 a été rendu public.
 2. **Remédiation Automatisée :** Le système doit automatiquement rétablir l'ACL du bucket à "private" sans intervention humaine.
 3. **Gestion des Exceptions :** Si une équipe a *légitimement* besoin d'un bucket public (ex: pour l'hébergement statique), elle doit pouvoir déposer une exception que le système automatisé respectera.
+
