@@ -31,7 +31,8 @@ def extract_bucket_names(event: dict[str, Any]) -> list[str]:
             if not isinstance(resource, dict) or resource.get("Type") != "AwsS3Bucket":
                 continue
             resource_id = resource.get("Id", "")
-            bucket_name = resource_id.rsplit(":::", 1)[-1] if isinstance(resource_id, str) else ""
+            match = re.fullmatch(r"arn:[a-z0-9-]+:s3:::(.+)", resource_id) if isinstance(resource_id, str) else None
+            bucket_name = match.group(1) if match else ""
             if _BUCKET_NAME.fullmatch(bucket_name):
                 names.add(bucket_name)
     return sorted(names)
