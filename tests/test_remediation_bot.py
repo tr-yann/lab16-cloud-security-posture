@@ -36,9 +36,9 @@ def test_enables_all_block_public_access_controls():
 
     client = FakeS3()
     event = {"detail": {"findings": [
-        {"Resources": [{"Type": "AwsS3Bucket", "Id": "arn:aws:s3:::example-bucket"}]}
+        {"AwsAccountId": "123456789012", "Resources": [{"Type": "AwsS3Bucket", "Id": "arn:aws:s3:::example-bucket"}]}
     ]}}
-    result = lambda_handler(event, None, client)
+    result = lambda_handler(event, None, client, expected_account_id="123456789012")
     assert result == {"status": "remediated", "remediated_buckets": ["example-bucket"]}
     config = client.calls[0]["PublicAccessBlockConfiguration"]
     assert all(config.values())
@@ -61,3 +61,30 @@ def test_rejects_invalid_or_reserved_bucket_names(bucket):
 def test_rejects_malformed_finding_resources():
     with pytest.raises(ValueError, match="Resources"):
         extract_bucket_names({"detail": {"findings": [{"Resources": None}]}})
+
+
+def test_refuses_cross_account_remediation():
+    class FakeS3:
+        def put_public_access_block(self, **kwargs):
+            raise AssertionError("S3 must not be called for a different account")
+
+    event = {"detail": {"findings": [{
+        "AwsAccountId": "999999999999",
+        "Resources": [{"Type": "AwsS3Bucket", "Id": "arn:aws:s3:::example-bucket"}],
+    }]}}
+    with pytest.raises(ValueError, match="cross-account"):
+        lambda_handler(event, None, FakeS3(), expected_account_id="123456789012")
+
+
+def test_requires_expected_account_when_using_injected_client(monkeypatch):
+    class FakeS3:
+        def put_public_access_block(self, **kwargs):
+            raise AssertionError("S3 must not be called without an account guard")
+
+    monkeypatch.delenv("EXPECTED_AWS_ACCOUNT_ID", raising=False)
+    event = {"detail": {"findings": [{
+        "AwsAccountId": "123456789012",
+        "Resources": [{"Type": "AwsS3Bucket", "Id": "arn:aws:s3:::example-bucket"}],
+    }]}}
+    with pytest.raises(ValueError, match="expected_account_id"):
+        lambda_handler(event, None, FakeS3())
