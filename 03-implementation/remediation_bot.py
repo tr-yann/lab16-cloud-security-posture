@@ -6,6 +6,7 @@ raise exceptions so the Lambda invocation can be retried and alarmed.
 from __future__ import annotations
 
 import ipaddress
+import os
 import re
 from typing import Any
 
@@ -64,16 +65,36 @@ def lambda_handler(
     event: dict[str, Any],
     context: Any,
     s3_client: Any | None = None,
+    expected_account_id: str | None = None,
 ) -> dict[str, Any]:
-    """Enable all four S3 Block Public Access controls for each finding."""
+    """Enable S3 Block Public Access only for findings in the execution account."""
     bucket_names = extract_bucket_names(event)
     if not bucket_names:
         return {"status": "no_action", "remediated_buckets": []}
 
+    if expected_account_id is None:
+        expected_account_id = os.getenv("EXPECTED_AWS_ACCOUNT_ID")
     if s3_client is None:
         import boto3
 
+        if expected_account_id is None:
+            expected_account_id = boto3.client("sts").get_caller_identity()["Account"]
         s3_client = boto3.client("s3")
+
+    if not isinstance(expected_account_id, str) or not re.fullmatch(r"\\d{12}", expected_account_id):
+        raise ValueError("EXPECTED_AWS_ACCOUNT_ID or an explicit expected_account_id is required.")
+
+    findings = event["detail"]["findings"]
+    target_accounts = {
+        finding.get("AwsAccountId")
+        for finding in findings
+        if any(resource.get("Type") == "AwsS3Bucket" for resource in finding["Resources"])
+    }
+    if target_accounts != {expected_account_id}:
+        raise ValueError(
+            f"Refusing cross-account remediation: finding accounts {sorted(map(str, target_accounts))} "
+            f"do not match execution account {expected_account_id}."
+        )
 
     remediated = []
     for bucket_name in bucket_names:
