@@ -1,77 +1,68 @@
-import boto3
-import json
-import os
+"""Guardrail remediation for public S3 bucket findings from Security Hub.
 
-def lambda_handler(event, context):
-    """
-    Triggered by EventBridge when Security Hub finds a public S3 bucket.
-    This function automatically removes the public ACL.
-    """
-    
-    print("Received event: " + json.dumps(event, indent=2))
-    
-    # Extract the S3 bucket name from the EventBridge event
+The handler deliberately fails closed: malformed events and AWS API failures
+raise exceptions so the Lambda invocation can be retried and alarmed.
+"""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+_BUCKET_NAME = re.compile(r"^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$")
+
+
+def extract_bucket_names(event: dict[str, Any]) -> list[str]:
+    """Extract and validate S3 bucket names from Security Hub resources."""
     try:
-        # The detailed finding is in the 'detail' section of the event
-        finding = event['detail']['findings'][0]
-        
-        # Look for the S3 bucket resource in the finding
-        resources = finding['Resources']
-        bucket_name = None
-        
-        for resource in resources:
-            if resource['Type'] == 'AwsS3Bucket':
-                bucket_name = resource['Id'].split(':')[-1]
-                break
-                
-        if not bucket_name:
-            print("No S3 bucket found in the event.")
-            return
+        findings = event["detail"]["findings"]
+    except (KeyError, TypeError) as exc:
+        raise ValueError("Event must contain detail.findings.") from exc
+    if not isinstance(findings, list):
+        raise ValueError("detail.findings must be a list.")
 
-        print(f"ALERT: Public S3 bucket detected: {bucket_name}")
-        
-        # Remediate the bucket
-        s3 = boto3.client('s3')
-        
-        # 1. Block public access
-        s3.put_public_access_block(
+    names: set[str] = set()
+    for finding in findings:
+        if not isinstance(finding, dict):
+            continue
+        resources = finding.get("Resources", [])
+        if not isinstance(resources, list):
+            continue
+        for resource in resources:
+            if not isinstance(resource, dict) or resource.get("Type") != "AwsS3Bucket":
+                continue
+            resource_id = resource.get("Id", "")
+            bucket_name = resource_id.rsplit(":::", 1)[-1] if isinstance(resource_id, str) else ""
+            if _BUCKET_NAME.fullmatch(bucket_name):
+                names.add(bucket_name)
+    return sorted(names)
+
+
+def lambda_handler(
+    event: dict[str, Any],
+    context: Any,
+    s3_client: Any | None = None,
+) -> dict[str, Any]:
+    """Enable all four S3 Block Public Access controls for each finding."""
+    bucket_names = extract_bucket_names(event)
+    if not bucket_names:
+        return {"status": "no_action", "remediated_buckets": []}
+
+    if s3_client is None:
+        import boto3
+
+        s3_client = boto3.client("s3")
+
+    remediated = []
+    for bucket_name in bucket_names:
+        s3_client.put_public_access_block(
             Bucket=bucket_name,
             PublicAccessBlockConfiguration={
-                'BlockPublicAcls': True,
-                'IgnorePublicAcls': True,
-                'BlockPublicPolicy': True,
-                'RestrictPublicBuckets': True
-            }
+                "BlockPublicAcls": True,
+                "IgnorePublicAcls": True,
+                "BlockPublicPolicy": True,
+                "RestrictPublicBuckets": True,
+            },
         )
-        print(f"SUCCESS: Applied Public Access Block to {bucket_name}")
-        
-        # 2. Remove any public ACLs
-        s3.put_bucket_acl(
-            Bucket=bucket_name,
-            ACL='private'
-        )
-        print(f"SUCCESS: Reset ACL to private for {bucket_name}")
-        
-        # Note: In a real environment, you would also send a Slack/Teams notification here.
-        
-    except Exception as e:
-        print(f"ERROR: Failed to remediate bucket. Reason: {str(e)}")
-        # Optionally, escalate to a human if the automated fix fails.
+        remediated.append(bucket_name)
 
-if __name__ == "__main__":
-    # Mock event for local testing
-    mock_event = {
-        "detail": {
-            "findings": [
-                {
-                    "Resources": [
-                        {
-                            "Type": "AwsS3Bucket",
-                            "Id": "arn:aws:s3:::lab16-public-bucket"
-                        }
-                    ]
-                }
-            ]
-        }
-    }
-    lambda_handler(mock_event, None)
+    return {"status": "remediated", "remediated_buckets": remediated}
