@@ -81,7 +81,7 @@ def lambda_handler(
             expected_account_id = boto3.client("sts").get_caller_identity()["Account"]
         s3_client = boto3.client("s3")
 
-    if not isinstance(expected_account_id, str) or not re.fullmatch(r"\\d{12}", expected_account_id):
+    if not isinstance(expected_account_id, str) or not re.fullmatch(r"\d{12}", expected_account_id):
         raise ValueError("EXPECTED_AWS_ACCOUNT_ID or an explicit expected_account_id is required.")
 
     findings = event["detail"]["findings"]
