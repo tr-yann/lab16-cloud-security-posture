@@ -18,11 +18,12 @@ def test_extracts_unique_s3_bucket_names():
     assert extract_bucket_names(event) == ["example-bucket"]
 
 
-def test_ignores_invalid_bucket_resource_names():
+def test_rejects_malformed_s3_bucket_arn():
     event = {"detail": {"findings": [
         {"Resources": [{"Type": "AwsS3Bucket", "Id": "not-an-arn"}]}
     ]}}
-    assert extract_bucket_names(event) == []
+    with pytest.raises(ValueError, match="Malformed S3 bucket ARN"):
+        extract_bucket_names(event)
 
 
 def test_enables_all_block_public_access_controls():
@@ -46,3 +47,17 @@ def test_enables_all_block_public_access_controls():
 def test_rejects_malformed_security_hub_event():
     with pytest.raises(ValueError):
         extract_bucket_names({})
+
+
+@pytest.mark.parametrize("bucket", ["bad..bucket", "192.0.2.1", "xn--invalid", "bucket--x-s3"])
+def test_rejects_invalid_or_reserved_bucket_names(bucket):
+    event = {"detail": {"findings": [
+        {"Resources": [{"Type": "AwsS3Bucket", "Id": f"arn:aws:s3:::{bucket}"}]}
+    ]}}
+    with pytest.raises(ValueError, match="Invalid S3 bucket name"):
+        extract_bucket_names(event)
+
+
+def test_rejects_malformed_finding_resources():
+    with pytest.raises(ValueError, match="Resources"):
+        extract_bucket_names({"detail": {"findings": [{"Resources": None}]}})
