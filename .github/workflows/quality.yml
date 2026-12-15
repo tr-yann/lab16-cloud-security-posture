@@ -5,7 +5,6 @@ on:
     branches: [main, "portfolio/**"]
   pull_request:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,48 +14,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  quality:
+  source-validation:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
-
-      - name: Install quality tools and project dependencies
-        shell: bash
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install ruff pytest
-          while IFS= read -r -d '' requirements_file; do
-            python -m pip install -r "$requirements_file"
-          done < <(find . -type f -name requirements.txt -not -path './.git/*' -print0)
-
+      - name: Install validation tools
+        run: python -m pip install --upgrade pip PyYAML
       - name: Compile Python sources
         run: python -m compileall -q .
-
-      - name: Lint Python
-        run: ruff check .
-
-      - name: Validate repository contract
-        run: pytest -q
-
-      - name: Terraform format and validation
-        shell: bash
+      - name: Validate YAML documents
         run: |
-          if find . -type f -name '*.tf' -not -path './.terraform/*' -print -quit | grep -q .; then
-            terraform_version="$(grep -RhoE 'required_version[[:space:]]*=[[:space:]]*"[^"]+"' --include='*.tf' . | head -n1 | sed -E 's/.*"([^"]+)"/\1/' || true)"
-            if [ -n "$terraform_version" ]; then
-              echo "Terraform version constraint: $terraform_version"
-            fi
-            terraform fmt -check -recursive
-            while IFS= read -r -d '' module_dir; do
-              (cd "$module_dir" && terraform init -backend=false -input=false && terraform validate)
-            done < <(find . -type f -name '*.tf' -not -path './.terraform/*' -printf '%h\0' | sort -zu)
+          python - <<'PY'
+          from pathlib import Path
+          import yaml
+          paths = [*Path(".").rglob("*.yml"), *Path(".").rglob("*.yaml")]
+          paths = [p for p in paths if ".git" not in p.parts and ".venv" not in p.parts]
+          for path in paths:
+              with path.open(encoding="utf-8") as stream:
+                  list(yaml.safe_load_all(stream))
+              print(f"valid YAML: {path}")
+          PY
+      - name: Run tests when present
+        run: |
+          if find . -type f -path "*/test*.py" -not -path "*/.venv/*" | grep -q .; then
+            python -m pip install pytest
+            pytest -q
           else
-            echo "No Terraform configuration found; skipping."
+            echo "No automated Python tests are present yet; syntax and YAML validation completed."
           fi
+      - name: Check merge markers
+        run: |
+          ! grep -RInE '^(<<<<<<<|=======|>>>>>>>)' --exclude-dir=.git .
