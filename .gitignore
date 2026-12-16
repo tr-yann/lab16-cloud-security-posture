@@ -1,6 +1,5 @@
 *.tfstate
 *.tfstate.*
-!03-implementation/terraform-drift.tfstate
 .terraform/
 .terraform.lock.hcl
 *.tfplan
