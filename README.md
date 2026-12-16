@@ -12,7 +12,7 @@ The remediation handler is deliberately single-account. It compares each Securit
 The execution role should be restricted to the required S3 public-access-block actions on approved bucket resources. Do not grant broad S3 administration merely to make remediation succeed.
 
 ## Key Features
-- **Configuration Drift Simulation:** A Terraform state file that intentionally deviates from the security baseline.
+- **Configuration Drift Simulation:** A sanitized synthetic JSON fixture representing a deliberately drifted S3 configuration; it is not a live Terraform state file.
 - **Automated Remediation:** A Python script (or AWS Lambda function) that detects the drift via the AWS API and fixes it automatically.
 - **Security Hub Integration:** How to aggregate findings into a single dashboard.
 - **Governance:** The process for handling exceptions when a developer intentionally deviates from the baseline.
@@ -20,7 +20,7 @@ The execution role should be restricted to the required S3 public-access-block a
 ## Repository Structure
 - `01-context/`: The configuration drift scenario.
 - `02-architecture/`: The CSPM architecture (Detect, Alert, Remediate).
-- `03-implementation/`: The drifted Terraform state and the Python remediation bot.
+- `03-implementation/`: A synthetic JSON drift fixture and the Python remediation bot.
 - `04-operations/`: The runbook for handling drift alerts.
 - `05-governance/`: The Cloud Security Baseline definition.
 
@@ -37,7 +37,7 @@ The execution role should be restricted to the required S3 public-access-block a
 Une entreprise a déployé une Landing Zone AWS sécurisée (voir Lab 2). Six mois plus tard, des développeurs ont cliqué manuellement dans la console AWS et ont ouvert un bucket S3 au public. Le CISO a besoin d'un système de surveillance continue pour détecter la "dérive de configuration" et la corriger automatiquement avant qu'un attaquant ne la trouve.
 
 ## Fonctionnalités Clés
-- **Simulation de Dérive de Configuration :** Un fichier d'état Terraform qui s'écarte intentionnellement de la base de sécurité.
+- **Simulation de Dérive de Configuration :** Une fixture JSON synthétique et assainie représentant une configuration S3 volontairement dérivée ; ce n'est pas un état Terraform réel.
 - **Remédiation Automatisée :** Un script Python (ou une fonction AWS Lambda) qui détecte la dérive via l'API AWS et la corrige automatiquement.
 - **Intégration Security Hub :** Comment agréger les résultats dans un tableau de bord unique.
 - **Gouvernance :** Le processus de gestion des exceptions lorsqu'un développeur s'écarte intentionnellement de la base.
@@ -45,7 +45,7 @@ Une entreprise a déployé une Landing Zone AWS sécurisée (voir Lab 2). Six mo
 ## Structure du Répertoire
 - `01-context/` : Le scénario de dérive de configuration.
 - `02-architecture/` : L'architecture CSPM (Détecter, Alerter, Remédier).
-- `03-implementation/` : L'état Terraform dérivé et le bot de remédiation Python.
+- `03-implementation/` : La fixture JSON synthétique de dérive et le bot de remédiation Python.
 - `04-operations/` : Le runbook pour la gestion des alertes de dérive.
 - `05-governance/` : La définition de la Base de Sécurité Cloud.
 
