@@ -1,0 +1,12 @@
+*.tfstate
+*.tfstate.*
+!03-implementation/terraform-drift.tfstate
+.terraform/
+.terraform.lock.hcl
+*.tfplan
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.venv/
