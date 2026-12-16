@@ -5,6 +5,12 @@ English Version (Scroll down for French Version)
 ## Business Problem
 A company deployed a secure AWS Landing Zone (see Lab 2). Six months later, developers manually clicked in the AWS console and opened an S3 bucket to the public. The CISO needs a continuous monitoring system to detect "configuration drift" and automatically remediate it before an attacker finds it.
 
+## Deployment boundary
+
+The remediation handler is deliberately single-account. It compares each Security Hub finding's AWS account ID with EXPECTED_AWS_ACCOUNT_ID, or obtains the execution account from STS when the variable is not set. Cross-account findings are rejected; central Security Hub deployments must use a separately reviewed assume-role design rather than reusing this single-account function.
+
+The execution role should be restricted to the required S3 public-access-block actions on approved bucket resources. Do not grant broad S3 administration merely to make remediation succeed.
+
 ## Key Features
 - **Configuration Drift Simulation:** A Terraform state file that intentionally deviates from the security baseline.
 - **Automated Remediation:** A Python script (or AWS Lambda function) that detects the drift via the AWS API and fixes it automatically.
@@ -45,6 +51,6 @@ Une entreprise a déployé une Landing Zone AWS sécurisée (voir Lab 2). Six mo
 
 </details>
 
+## AI-enabled threat and resilience assurance / Assurance des menaces et de la résilience
 
-
-
+- [AI-enabled threat and resilience assurance (EN/FR)](docs/AI_ENABLED_THREAT_RESILIENCE_EN_FR.md)
