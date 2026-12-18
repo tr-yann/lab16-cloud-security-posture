@@ -104,7 +104,7 @@ jobs:
                       errors.append(f"{src.relative_to(root)}: missing target: {target}"); continue
                   if u.fragment and dst.suffix.lower() == ".md":
                       t = dst.read_text(encoding="utf-8-sig")
-                      anchors = set(re.findall(r"\b(?:id|name)=["']([^"']+)["']", t, re.I)) | slugs(t)
+                      anchors = set(re.findall(r"""\b(?:id|name)=["']([^"']+)["']""", t, re.I)) | slugs(t)
                       if unquote(u.fragment) not in anchors:
                           errors.append(f"{src.relative_to(root)}: missing anchor: {target}")
           repo = Path.cwd().name
