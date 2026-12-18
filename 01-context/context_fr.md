@@ -1,20 +1,21 @@
-﻿[Read in English](context_en.md) | Version Française
+[Read in English](context_en.md) | Version Française
 
-# Contexte : Dérive de Configuration dans le Cloud
+# Contexte : Dérive de configuration dans le cloud
 
-## Le Scénario
-"HealthTech" a déployé un environnement AWS sécurisé il y a six mois. La base de référence exigeait qu'aucun bucket S3 ne puisse être public. Cependant, une équipe de développement avait besoin d'héberger un site web public pour une campagne marketing. Au lieu d'ouvrir un ticket, ils se sont connectés à la console AWS, ont changé l'ACL du bucket en "public-read" et ont téléchargé les fichiers.
+## Scénario
+« HealthTech » est une organisation fictive exploitant un environnement AWS gouverné. Son socle de sécurité interdit par défaut les accès publics à S3. Une équipe de développement doit publier du contenu web statique approuvé et modifie la configuration du bucket en dehors du processus d'exception documenté.
 
-## La Menace
-Le site marketing contenait un script qui exposait accidentellement un fichier de sauvegarde de base de données contenant des dossiers de patients. Le bucket S3 ouvert a été indexé par un moteur de recherche.
+## Risque
+Une modification de configuration peut exposer involontairement une sauvegarde contenant des dossiers sensibles. L'accessibilité publique, l'exposition d'objets et l'accès effectif aux données sont des questions distinctes ; des preuves doivent être recueillies avant d'affirmer que des dossiers ont été consultés ou divulgués.
 
-## Contraintes Réglementaires et de Conformité
-- **ISO 27001 A.8.9 :** Gestion de la configuration.
-- **NIS2 Article 21 :** Exige des mesures techniques pour détecter et répondre aux vulnérabilités.
-- **DORA Article 9 :** Exige une surveillance continue des systèmes TIC.
+## Contexte réglementaire et conformité
+- **ISO/IEC 27001:2022, A.8.9 :** gestion de la configuration.
+- **NIS2, article 21, paragraphe 2, point e) :** acquisition, développement et maintenance sécurisés, y compris le traitement et la divulgation des vulnérabilités, lorsque l'entité entre dans le champ d'application. Le point b) de l'article 21 concerne le traitement des incidents ; ne pas citer l'article 21 de manière générique comme une obligation spécifique de détection des dérives cloud.
+- **DORA, article 10 :** mécanismes de détection des activités anormales, lorsque l'organisation est une entité financière relevant du champ de DORA. L'article 9 concerne la protection et la prévention.
 
-## Critères de Succès
-1. **Détection de Dérive :** Le système doit détecter en moins de 5 minutes qu'un bucket S3 a été rendu public.
-2. **Remédiation Automatisée :** Le système doit automatiquement rétablir l'ACL du bucket à "private" sans intervention humaine.
-3. **Gestion des Exceptions :** Si une équipe a *légitimement* besoin d'un bucket public (ex: pour l'hébergement statique), elle doit pouvoir déposer une exception que le système automatisé respectera.
+## Critères de réussite
+1. **Détection des dérives :** détecter une modification créant un accès public dans le délai de supervision défini (cinq minutes constituent un objectif à valider, et non un niveau de service garanti).
+2. **Remédiation sûre :** bloquer ou corriger automatiquement une exposition clairement non autorisée lorsque l'action est sûre et réversible. Préserver les preuves et alerter un responsable ; ne pas supprimer aveuglément un accès nécessaire à un service public approuvé.
+3. **Gestion des exceptions :** exiger une approbation documentée et limitée dans le temps pour tout contenu public légitime. Privilégier des schémas de publication contrôlés, tels que CloudFront avec accès à l'origine et S3 Block Public Access, plutôt qu'un accès public direct au bucket.
 
+Il s'agit d'un scénario de lab et non de la preuve qu'une violation réelle de données de patients s'est produite.
