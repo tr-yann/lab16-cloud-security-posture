@@ -1,5 +1,9 @@
 ﻿# Lab 16: Cloud Security Posture Management (CSPM)
 
+[English](#english-version) | [Français](#french-version)
+
+<a id="english-version"></a>
+
 English Version (Scroll down for French Version)
 
 ## Business Problem
@@ -31,6 +35,7 @@ The execution role should be restricted to the required S3 public-access-block a
 
 <br>
 
+<a id="french-version"></a>
 # Lab 16 : Gestion de la Posture de Sécurité Cloud (CSPM)
 
 ## Le Problème Métier
