@@ -14,3 +14,6 @@
 - The Lambda function needs an IAM role with permissions to modify S3 buckets. If an attacker compromises the Lambda function, they could use that role to disrupt the environment.
 - Automated remediation can sometimes break legitimate applications if the baseline is too strict. This is why the exception process is critical.
 
+## Evidence and interpretation note
+
+The architecture and scripts are design or sandbox material unless a dated run record demonstrates otherwise. Do not describe the capability as self-healing or claim that a bucket was automatically corrected without evidence from the deployed workflow. Remediation must respect approved public-service exceptions, preserve evidence and fail safely.
