@@ -1,20 +1,21 @@
-﻿[Lire en Français](context_fr.md) | English Version
+[Lire en Français](context_fr.md) | English Version
 
 # Context: Configuration Drift in the Cloud
 
-## The Scenario
-"HealthTech" deployed a secure AWS environment six months ago. The baseline mandated that no S3 bucket could be public. However, a development team needed to host a public website for a marketing campaign. Instead of opening a ticket, they logged into the AWS console, changed the bucket ACL to "public-read", and uploaded the files.
+## Scenario
+"HealthTech" is a fictional organisation operating a governed AWS environment. Its baseline prohibits public S3 access by default. A development team needs to publish approved static website content and changes the bucket configuration outside the documented exception process.
 
-## The Threat
-The marketing site contained a script that accidentally exposed a database backup file containing patient records. The open S3 bucket was indexed by a search engine.
+## Risk
+A configuration change may unintentionally expose a backup containing sensitive records. Public accessibility, object exposure and actual data access are separate questions; evidence must be collected before claiming that records were accessed or disclosed.
 
-## Regulatory and Compliance Constraints
-- **ISO 27001 A.8.9:** Configuration management.
-- **NIS2 Article 21:** Requires technical measures to detect and respond to vulnerabilities.
-- **DORA Article 9:** Requires continuous monitoring of ICT systems.
+## Regulatory and Compliance Context
+- **ISO/IEC 27001:2022 A.8.9:** Configuration management.
+- **NIS2 Article 21(2)(e):** Secure acquisition, development and maintenance, including vulnerability handling and disclosure, where the entity is in scope. Article 21(2)(b) addresses incident handling; do not cite Article 21 generically as a specific cloud-drift detection mandate.
+- **DORA Article 10:** Detection mechanisms for anomalous activities, where the organisation is a financial entity within DORA's scope. Article 9 addresses protection and prevention.
 
 ## Success Criteria
-1. **Drift Detection:** The system must detect within 5 minutes that an S3 bucket has been made public.
-2. **Automated Remediation:** The system must automatically revert the bucket ACL to "private" without human intervention.
-3. **Exception Management:** If a team *legitimately* needs a public bucket (e.g., for static web hosting), they must be able to file an exception that the automated system will respect.
+1. **Drift Detection:** Detect a change that creates public access within the defined monitoring objective (five minutes is a target to validate, not a guaranteed service level).
+2. **Safe Remediation:** Automatically block or remediate clearly unauthorised exposure where the action is safe and reversible. Preserve evidence and alert an owner; do not blindly remove access needed by an approved public service.
+3. **Exception Management:** Require a documented, time-limited approval for legitimate public content. Prefer controlled publishing patterns such as CloudFront with origin access and S3 Block Public Access over direct public bucket access.
 
+This is a lab scenario, not evidence that a real patient-data breach occurred.
