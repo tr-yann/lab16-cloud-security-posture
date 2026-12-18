@@ -17,7 +17,7 @@ The execution role should be restricted to the required S3 public-access-block a
 
 ## Key Features
 - **Configuration Drift Simulation:** A sanitized synthetic JSON fixture representing a deliberately drifted S3 configuration; it is not a live Terraform state file.
-- **Automated Remediation:** A Python script (or AWS Lambda function) that detects the drift via the AWS API and fixes it automatically.
+- **Remediation workflow:** A single-account Lambda handler and synthetic fixture demonstrate controlled remediation logic. Any real deployment requires reviewed event wiring, least-privilege IAM, an authoritative exception check and environment-specific testing.
 - **Security Hub Integration:** How to aggregate findings into a single dashboard.
 - **Governance:** The process for handling exceptions when a developer intentionally deviates from the baseline.
 
@@ -41,9 +41,15 @@ The execution role should be restricted to the required S3 public-access-block a
 ## Le Problème Métier
 Une entreprise a déployé une Landing Zone AWS sécurisée (voir Lab 2). Six mois plus tard, des développeurs ont cliqué manuellement dans la console AWS et ont ouvert un bucket S3 au public. Le CISO a besoin d'un système de surveillance continue pour détecter la "dérive de configuration" et la corriger automatiquement avant qu'un attaquant ne la trouve.
 
-## Fonctionnalités Clés
-- **Simulation de Dérive de Configuration :** Une fixture JSON synthétique et assainie représentant une configuration S3 volontairement dérivée ; ce n'est pas un état Terraform réel.
-- **Remédiation Automatisée :** Un script Python (ou une fonction AWS Lambda) qui détecte la dérive via l'API AWS et la corrige automatiquement.
+## Limites de déploiement
+
+Le gestionnaire de remédiation est volontairement limité à un seul compte. Il compare l'identifiant du compte AWS de chaque constat Security Hub à EXPECTED_AWS_ACCOUNT_ID ou obtient le compte d'exécution via STS si la variable n'est pas définie. Les constats inter-comptes sont rejetés ; un déploiement Security Hub centralisé exige une architecture assume-role distincte et revue.
+
+Le rôle d'exécution doit être limité aux actions S3 Block Public Access nécessaires sur les buckets approuvés. Ne pas accorder de privilèges d'administration S3 étendus pour faire réussir la remédiation.
+
+## Fonctionnalités clés
+- **Simulation de dérive de configuration :** une fixture JSON synthétique et assainie représentant une configuration S3 volontairement dérivée ; ce n'est pas un état Terraform réel.
+- **Workflow de remédiation :** un gestionnaire Lambda limité à un compte et une fixture synthétique démontrent une logique de remédiation contrôlée. Tout déploiement réel exige un câblage événementiel revu, des permissions IAM minimales, une vérification d'exception faisant autorité et des tests propres à l'environnement.
 - **Intégration Security Hub :** Comment agréger les résultats dans un tableau de bord unique.
 - **Gouvernance :** Le processus de gestion des exceptions lorsqu'un développeur s'écarte intentionnellement de la base.
 
