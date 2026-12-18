@@ -66,6 +66,72 @@ jobs:
             echo "No Python tests are defined in this repository."
             exit 1
           fi
+      - name: Validate Markdown links and EN/FR document pairs
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+          root = Path(".").resolve()
+          ignored = {".git", ".venv", "venv", "node_modules"}
+          docs = sorted(p for p in root.rglob("*.md") if not ignored.intersection(p.parts))
+          errors = []
+          def slugs(text):
+              counts, result = {}, set()
+              for line in text.splitlines():
+                  m = re.match(r"^#{1,6}\s+(.+?)\s*#*\s*$", line)
+                  if not m: continue
+                  h = re.sub(r"<[^>]+>", "", m.group(1)).lower()
+                  h = re.sub(r"[\*_~]", "", h)
+                  h = re.sub(r"[^\w -]", "", h)
+                  h = re.sub(r"\s+", "-", h.strip())
+                  n = counts.get(h, 0); counts[h] = n + 1
+                  result.add(h if n == 0 else f"{h}-{n}")
+              return result
+          for src in docs:
+              body = src.read_text(encoding="utf-8-sig")
+              for m in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", body):
+                  raw = m.group(1).strip()
+                  target = raw[1:raw.find(">")] if raw.startswith("<") and ">" in raw else raw.split()[0]
+                  u = urlsplit(target)
+                  if u.scheme or u.netloc: continue
+                  dst = ((src.parent / unquote(u.path)).resolve() if u.path else src)
+                  if root not in dst.parents and dst != root:
+                      errors.append(f"{src.relative_to(root)}: link escapes repository: {target}"); continue
+                  if dst.is_dir():
+                      dst = next((p for p in (dst/"README.md", dst/"index.md") if p.is_file()), dst)
+                  if not dst.exists():
+                      errors.append(f"{src.relative_to(root)}: missing target: {target}"); continue
+                  if u.fragment and dst.suffix.lower() == ".md":
+                      t = dst.read_text(encoding="utf-8-sig")
+                      anchors = set(re.findall(r"\b(?:id|name)=["']([^"']+)["']", t, re.I)) | slugs(t)
+                      if unquote(u.fragment) not in anchors:
+                          errors.append(f"{src.relative_to(root)}: missing anchor: {target}")
+          repo = Path.cwd().name
+          special = {
+            "lab1-nis2-dora-risk-management": {"04-operations/incident-reporting-evidence_en.md":"04-operations/preuves-declaration-incidents_fr.md"},
+            "lab13-data-privacy-governance": {"04-operations/processor-breach-escalation_en.md":"04-operations/notification-sous-traitant-violation_fr.md"},
+            "lab18-crisis-management": {"04-operations/third-party-crisis-escalation_en.md":"04-operations/escalade-crise-tiers_fr.md"}
+          }.get(repo, {})
+          reverse = {v:k for k,v in special.items()}
+          paths = {p.relative_to(root).as_posix() for p in docs}
+          for p in sorted(paths):
+              if re.search(r"_(?:EN_FR|en-fr)\.md$", p, re.I): continue
+              if re.search(r"_en\.md$", p, re.I):
+                  q = special.get(p, re.sub(r"_en\.md$", "_fr.md", p, flags=re.I))
+                  if q not in paths: errors.append(f"{p}: missing French counterpart {q}")
+              elif re.search(r"_fr\.md$", p, re.I):
+                  if p in reverse: q = reverse[p]
+                  else:
+                      s = re.sub(r"_fr\.md$", "", p, flags=re.I)
+                      q = next((x for x in (s+"_en.md", s+".md") if x in paths), None)
+                  if q is None: errors.append(f"{p}: missing English counterpart")
+          if errors:
+              print("\n".join("ERROR: "+e for e in errors))
+              raise SystemExit(f"Documentation validation failed: {len(errors)} issue(s)")
+          print(f"Documentation validation passed: {len(docs)} Markdown files; local links, anchors and EN/FR pairs checked.")
+          PY
+
       - name: Check merge markers
         run: |
           ! grep -RInE '^(<<<<<<<|=======|>>>>>>>)' --exclude-dir=.git .
