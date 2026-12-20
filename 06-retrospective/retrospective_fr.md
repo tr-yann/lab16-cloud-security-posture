@@ -4,7 +4,7 @@
 
 ## Ce qui a bien fonctionné
 - **Stack AWS Native :** L'utilisation d'AWS Config et EventBridge au lieu d'acheter un outil CSPM tiers prouve que vous pouvez construire des solutions de sécurité rentables. Cela montre aussi que vous comprenez comment les services AWS interagissent.
-- **Remédiation Automatisée :** Le script Lambda démontre que la sécurité peut être "auto-réparatrice". En corrigeant automatiquement le bucket S3, l'équipe de sécurité économise des heures de travail manuel.
+- **Remédiation automatisée :** Le code Lambda illustre une voie possible de remédiation dans un environnement contrôlé. Aucune modification de bucket en production ni aucun gain de temps n'est revendiqué sans preuve d'exécution datée ; la remédiation doit préserver les preuves, respecter les exceptions approuvées et échouer de manière sûre.
 
 ## Ce que je ferais différemment
 - **Déploiement Terraform :** Au lieu d'un événement simulé, je déploierais la fonction Lambda en utilisant Terraform pour rendre le lab entièrement reproductible.
