@@ -65,3 +65,8 @@ Le rôle d'exécution doit être limité aux actions S3 Block Public Access néc
 ## Advanced threat and resilience assurance / Assurance des menaces et de la résilience
 
 - [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE_EN_FR.md)
+
+
+## Governance and assurance work product / Livrable de gouvernance et d'assurance
+
+- [cloud posture exception and remediation governance (EN/FR)](05-governance/cloud-posture-exception-and-remediation-governance_en_fr.md)
