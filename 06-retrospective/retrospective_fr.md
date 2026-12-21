@@ -3,7 +3,7 @@
 # Retour d'Expérience : Lab 16
 
 ## Ce qui a bien fonctionné
-- **Stack AWS Native :** L'utilisation d'AWS Config et EventBridge au lieu d'acheter un outil CSPM tiers prouve que vous pouvez construire des solutions de sécurité rentables. Cela montre aussi que vous comprenez comment les services AWS interagissent.
+- **Services AWS natifs :** AWS Config et EventBridge illustrent une conception possible de surveillance de posture à l’aide de services natifs. Le laboratoire ne démontre pas une rentabilité comparative ; celle-ci nécessite une comparaison des coûts, de la couverture et du modèle opérationnel avec les solutions alternatives.
 - **Remédiation automatisée :** Le code Lambda illustre une voie possible de remédiation dans un environnement contrôlé. Aucune modification de bucket en production ni aucun gain de temps n'est revendiqué sans preuve d'exécution datée ; la remédiation doit préserver les preuves, respecter les exceptions approuvées et échouer de manière sûre.
 
 ## Ce que je ferais différemment

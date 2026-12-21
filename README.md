@@ -7,7 +7,7 @@
 English Version (Scroll down for French Version)
 
 ## Business Problem
-A company deployed a secure AWS Landing Zone (see Lab 2). Six months later, developers manually clicked in the AWS console and opened an S3 bucket to the public. The CISO needs a continuous monitoring system to detect "configuration drift" and automatically remediate it before an attacker finds it.
+In this fictional scenario, an organisation's AWS baseline is assumed to have been deployed (see Lab 2). A later configuration change exposes an S3 bucket publicly. The CISO needs a monitoring design to detect configuration drift and assess whether controlled remediation is appropriate before the exposure is exploited.
 
 ## Deployment boundary
 
@@ -39,7 +39,7 @@ The execution role should be restricted to the required S3 public-access-block a
 # Lab 16 : Gestion de la Posture de Sécurité Cloud (CSPM)
 
 ## Le Problème Métier
-Une entreprise a déployé une Landing Zone AWS sécurisée (voir Lab 2). Six mois plus tard, des développeurs ont cliqué manuellement dans la console AWS et ont ouvert un bucket S3 au public. Le CISO a besoin d'un système de surveillance continue pour détecter la "dérive de configuration" et la corriger automatiquement avant qu'un attaquant ne la trouve.
+Dans ce scénario fictif, on suppose que la base AWS de l’organisation a été déployée (voir Lab 2). Une modification ultérieure de configuration expose publiquement un bucket S3. Le RSSI a besoin d’une conception de surveillance permettant de détecter cette dérive et d’évaluer si une remédiation contrôlée est appropriée avant l’exploitation de l’exposition.
 
 ## Limites de déploiement
 
