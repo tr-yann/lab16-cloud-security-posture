@@ -56,3 +56,8 @@ Constats par gravité et ancienneté ; délai moyen de prise en charge et de cor
 
 ## Questions d'assurance
 Les dérogations sont-elles vérifiées avant remédiation ? Le périmètre d'exécution est-il restreint ? Les accès inter-comptes sont-ils explicitement conçus et revus ? L'action est-elle testée sur des jeux représentatifs ? Un auditeur peut-il reconstituer la justification d'un changement ?
+
+
+## Cryptographic posture and trust-service drift
+
+Extend cloud posture monitoring to relevant certificate and cryptographic configuration where the platform exposes reliable signals: certificate expiry and issuer changes, TLS policy and protocol versions, public-key algorithm and parameter support, cloud key-management configuration, key rotation status, workload identity certificates and trust-policy changes. Assign service owners and define alert thresholds before enabling automated action. A finding should trigger validation and risk-based change control, not automatic certificate replacement or key rotation. Coordinate trust-root transitions with application owners and providers; test dependent services, rollback and outage impact. Track vendor roadmap evidence and cryptographic agility separately from the configuration-compliance score.
