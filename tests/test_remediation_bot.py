@@ -88,3 +88,44 @@ def test_requires_expected_account_when_using_injected_client(monkeypatch):
     }]}}
     with pytest.raises(ValueError, match="expected_account_id"):
         lambda_handler(event, None, FakeS3())
+
+
+from moto import mock_aws
+
+
+@mock_aws
+def test_remediation_uses_boto3_against_mocked_s3_service():
+    import boto3
+
+    client = boto3.client("s3", region_name="eu-west-3")
+    client.create_bucket(
+        Bucket="example-bucket",
+        CreateBucketConfiguration={"LocationConstraint": "eu-west-3"},
+    )
+    event = {"detail": {"findings": [{
+        "AwsAccountId": "123456789012",
+        "Resources": [{
+            "Type": "AwsS3Bucket",
+            "Id": "arn:aws:s3:::example-bucket",
+        }],
+    }]}}
+    result = lambda_handler(
+        event,
+        None,
+        client,
+        expected_account_id="123456789012",
+    )
+
+    assert result == {
+        "status": "remediated",
+        "remediated_buckets": ["example-bucket"],
+    }
+    configuration = client.get_public_access_block(Bucket="example-bucket")[
+        "PublicAccessBlockConfiguration"
+    ]
+    assert configuration == {
+        "BlockPublicAcls": True,
+        "IgnorePublicAcls": True,
+        "BlockPublicPolicy": True,
+        "RestrictPublicBuckets": True,
+    }
