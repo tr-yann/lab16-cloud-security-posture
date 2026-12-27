@@ -90,7 +90,10 @@ def test_requires_expected_account_when_using_injected_client(monkeypatch):
         lambda_handler(event, None, FakeS3())
 
 
-@__import__("moto").mock_aws
+from moto import mock_aws
+
+
+@mock_aws
 def test_remediation_uses_boto3_against_mocked_s3_service():
     import boto3
 
