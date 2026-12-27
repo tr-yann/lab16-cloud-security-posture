@@ -9,6 +9,10 @@ English Version (Scroll down for French Version)
 ## Business Problem
 In this fictional scenario, an organisation's AWS baseline is assumed to have been deployed (see Lab 2). A later configuration change exposes an S3 bucket publicly. The CISO needs a monitoring design to detect configuration drift and assess whether controlled remediation is appropriate before the exposure is exploited.
 
+## Automated remediation acceptance
+
+CI exercises the Lambda handler against a Moto-backed S3 API using the AWS SDK. It verifies the complete Block Public Access request and the account guard without using AWS credentials or changing a real account. This is an SDK/service-contract test, not a live AWS deployment test.
+
 ## Deployment boundary
 
 The remediation handler is deliberately single-account. It compares each Security Hub finding's AWS account ID with EXPECTED_AWS_ACCOUNT_ID, or obtains the execution account from STS when the variable is not set. Cross-account findings are rejected; central Security Hub deployments must use a separately reviewed assume-role design rather than reusing this single-account function.
@@ -40,6 +44,10 @@ The execution role should be restricted to the required S3 public-access-block a
 
 ## Le Problème Métier
 Dans ce scénario fictif, on suppose que la base AWS de l’organisation a été déployée (voir Lab 2). Une modification ultérieure de configuration expose publiquement un bucket S3. Le RSSI a besoin d’une conception de surveillance permettant de détecter cette dérive et d’évaluer si une remédiation contrôlée est appropriée avant l’exploitation de l’exposition.
+
+## Validation automatisée de la remédiation
+
+La CI exerce le gestionnaire Lambda contre une API S3 simulée par Moto au moyen du SDK AWS. Elle vérifie la requête complète Block Public Access et le contrôle de compte sans identifiants AWS ni modification d'un compte réel. Il s'agit d'un test du contrat SDK/service, et non d'un test de déploiement AWS réel.
 
 ## Limites de déploiement
 
