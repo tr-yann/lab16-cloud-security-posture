@@ -1,4 +1,4 @@
-[Read in English](cspm-architecture_en.md) | Version Française
+[Read in English](cspm-architecture.en.md) | Version Française
 
 # Architecture de gestion de la posture de sécurité cloud (CSPM)
 

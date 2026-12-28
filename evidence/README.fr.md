@@ -1,4 +1,4 @@
-﻿[Read in English](README_en.md) | Version Francaise
+[Read in English](README.en.md) | Version Francaise
 
 # Dossier de preuves
 

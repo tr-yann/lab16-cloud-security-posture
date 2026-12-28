@@ -1,4 +1,4 @@
-﻿[Lire en Francais](000-template_fr.md) | English Version
+[Lire en Francais](000-template.fr.md) | English Version
 
 # ADR-000: Title
 

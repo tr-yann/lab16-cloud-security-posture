@@ -1,4 +1,4 @@
-[Read in English](drift-runbook_en.md) | Version Française
+[Read in English](drift-runbook.en.md) | Version Française
 
 # Runbook : réponse aux dérives de configuration cloud
 

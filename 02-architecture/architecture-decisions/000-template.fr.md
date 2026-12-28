@@ -1,4 +1,4 @@
-﻿[Read in English](000-template_en.md) | Version Francaise
+[Read in English](000-template.en.md) | Version Francaise
 
 # ADR-000 : Titre
 

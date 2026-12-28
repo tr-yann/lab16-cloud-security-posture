@@ -36,4 +36,4 @@ Les artefacts du portfolio ne constituent pas des missions client antérieures, 
 
 ## Governing matrix / Matrice de référence
 
-See the [Dual-Door Portfolio Pathway Matrix](https://github.com/tr-yann/tr-yann/blob/main/docs/PORTFOLIO_PATHWAY_MATRIX_EN_FR.md) and [Master Specification](https://github.com/tr-yann/tr-yann/blob/main/docs/PORTFOLIO_MASTER_SPEC_EN.md).
+See the [Dual-Door Portfolio Pathway Matrix](https://github.com/tr-yann/tr-yann/blob/main/docs/PORTFOLIO_PATHWAY_MATRIX.en-fr.md) and [Master Specification](https://github.com/tr-yann/tr-yann/blob/main/docs/PORTFOLIO_MASTER_SPEC.en.md).

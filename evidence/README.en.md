@@ -1,4 +1,4 @@
-﻿[Lire en Francais](README_fr.md) | English Version
+[Lire en Francais](README.fr.md) | English Version
 
 # Evidence Folder
 

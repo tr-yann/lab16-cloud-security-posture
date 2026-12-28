@@ -1,4 +1,4 @@
-﻿[Read in English](cloud-baseline_en.md) | Version Française
+[Read in English](cloud-baseline.en.md) | Version Française
 
 # Politique de référence de sécurité cloud
 
