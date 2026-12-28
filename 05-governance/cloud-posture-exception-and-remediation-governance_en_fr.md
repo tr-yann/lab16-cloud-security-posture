@@ -6,7 +6,7 @@
 Cloud platform team owns baseline implementation and telemetry; workload owner owns workload configuration and business impact; security defines policy and monitors exposure; change authority approves material exceptions; risk owner accepts residual business risk.
 
 ## Finding lifecycle
-Detect → validate → classify affected resource and business service → notify accountable owner → contain or remediate → independently verify → close or approve time-bound exception. Preserve the original finding, remediation action and verification evidence.
+Detect, validate and classify the affected resource and business service. Notify the accountable owner, contain or remediate, independently verify, then close or approve a time-bound exception. Preserve the original finding, remediation action and verification evidence.
 
 ## Exception record
 Resource and account; control baseline; reason for deviation; business owner; exposure and impact; compensating controls; approval; expiry; review date; rollback or remediation plan.
@@ -37,7 +37,7 @@ Are exceptions checked before remediation? Is the execution scope constrained? A
 L'équipe plateforme cloud est responsable de la mise en œuvre du socle et de la télémétrie ; le propriétaire de la charge de travail est responsable de sa configuration et de son impact métier ; la sécurité définit la politique et surveille l'exposition ; l'autorité de changement approuve les dérogations significatives ; le propriétaire du risque accepte le risque métier résiduel.
 
 ## Cycle de vie d'un constat
-Détecter → valider → classifier la ressource et le service métier → notifier le responsable → contenir ou corriger → vérifier indépendamment → clôturer ou approuver une dérogation limitée dans le temps. Conserver le constat initial, l'action de remédiation et la preuve de vérification.
+Détecter, valider et classifier la ressource et le service métier. Notifier le responsable, contenir ou corriger, vérifier indépendamment, puis clôturer ou approuver une dérogation limitée dans le temps. Conserver le constat initial, l'action de remédiation et la preuve de vérification.
 
 ## Fiche de dérogation
 Ressource et compte ; socle de contrôle ; motif de l'écart ; propriétaire métier ; exposition et impact ; mesures compensatoires ; approbation ; échéance ; date de revue ; plan de retour arrière ou de correction.
