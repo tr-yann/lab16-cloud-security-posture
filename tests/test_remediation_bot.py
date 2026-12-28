@@ -129,3 +129,63 @@ def test_remediation_uses_boto3_against_mocked_s3_service():
         "BlockPublicPolicy": True,
         "RestrictPublicBuckets": True,
     }
+
+
+def test_refuses_finding_without_account_id():
+    class FakeS3:
+        def put_public_access_block(self, **kwargs):
+            raise AssertionError("S3 must not be called when finding account is missing")
+
+    event = {"detail": {"findings": [{
+        "Resources": [{"Type": "AwsS3Bucket", "Id": "arn:aws:s3:::example-bucket"}],
+    }]}}
+    with pytest.raises(ValueError, match="cross-account"):
+        lambda_handler(event, None, FakeS3(), expected_account_id="123456789012")
+
+
+def test_refuses_mixed_account_findings_before_any_s3_write():
+    class FakeS3:
+        def __init__(self):
+            self.calls = []
+
+        def put_public_access_block(self, **kwargs):
+            self.calls.append(kwargs)
+
+    client = FakeS3()
+    event = {"detail": {"findings": [
+        {
+            "AwsAccountId": "123456789012",
+            "Resources": [{"Type": "AwsS3Bucket", "Id": "arn:aws:s3:::first-bucket"}],
+        },
+        {
+            "AwsAccountId": "999999999999",
+            "Resources": [{"Type": "AwsS3Bucket", "Id": "arn:aws:s3:::second-bucket"}],
+        },
+    ]}}
+    with pytest.raises(ValueError, match="cross-account"):
+        lambda_handler(event, None, client, expected_account_id="123456789012")
+    assert client.calls == []
+
+
+def test_propagates_partial_s3_api_failure_without_claiming_full_success():
+    class FakeS3:
+        def __init__(self):
+            self.calls = []
+
+        def put_public_access_block(self, **kwargs):
+            self.calls.append(kwargs["Bucket"])
+            if kwargs["Bucket"] == "second-bucket":
+                raise RuntimeError("simulated S3 API failure")
+
+    client = FakeS3()
+    event = {"detail": {"findings": [{
+        "AwsAccountId": "123456789012",
+        "Resources": [
+            {"Type": "AwsS3Bucket", "Id": "arn:aws:s3:::first-bucket"},
+            {"Type": "AwsS3Bucket", "Id": "arn:aws:s3:::second-bucket"},
+        ],
+    }]}}
+    with pytest.raises(RuntimeError, match="simulated S3 API failure"):
+        lambda_handler(event, None, client, expected_account_id="123456789012")
+    assert client.calls == ["first-bucket", "second-bucket"]
+
