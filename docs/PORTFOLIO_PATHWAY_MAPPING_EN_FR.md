@@ -1,4 +1,4 @@
-# lab16-cloud-security-posture — Dual-door pathway application / Application aux parcours des deux portes
+# lab16-cloud-security-posture - Dual-door pathway application / Application aux parcours des deux portes
 
 **Professional identity / Identité professionnelle:** Door A primary; Door B supporting. / Porte A principale ; Porte B contributive.
 
@@ -14,7 +14,7 @@ Gestion de la posture de sécurité cloud, garde-fous multi-comptes, dérive de 
 |---|---|---|
 | Employment / Emploi | **Primary** | Cloud security leadership case: posture coverage, account boundaries, drift, remediation safeguards, exceptions and control evidence. |
 | Consulting / Conseil et entrepreneuriat | **Primary** | Scoped cloud posture review: account inventory, control tests, risk-ranked findings, remediation plan, approval gates and evidence handover. |
-| Doctoral research / Recherche doctorale | **Supporting** | Non-AI research direction on continuous assurance, remediation governance and control effectiveness in multi-account cloud environments. |
+| Doctoral research / Recherche doctorale | **Supporting** | Non-automated decision systems research direction on continuous assurance, remediation governance and control effectiveness in multi-account cloud environments. |
 | Institutional and international / Institutionnel et international | **Supporting** | Cloud posture governance for institutional estates and cross-entity programmes, including accountability and shared-responsibility boundaries. |
 | Enterprise development / Développement d'entreprise | **Supporting** | Cloud risk and resilience oversight, remediation investment and provider concentration considerations. |
 
