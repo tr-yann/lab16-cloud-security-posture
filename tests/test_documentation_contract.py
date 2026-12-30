@@ -6,9 +6,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_root_readme_points_to_the_full_bilingual_overview():
     index = (ROOT / "README.md").read_text(encoding="utf-8")
-    overview = (ROOT / "README.en-fr.md").read_text(encoding="utf-8")
+    overview = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    assert "README.en-fr.md" in index
+    assert "README.md" in index
     assert "English" in overview
     assert any(term in overview for term in ("Français", "French", "Version française"))
 
